@@ -20,12 +20,13 @@ enum AppDesign {
     return true
   }
 
+  // Layout points inside ScalableView; magnification already applies contentScale visually.
   static var contentMargin: Double {
-    (modernStyle ? 4 : 2) * AppPreferences.General.contentScale.rawValue
+    modernStyle ? 4 : 2
   }
 
   static var cellRectInset: Double {
-    (modernStyle ? 1 : 0) * AppPreferences.General.contentScale.rawValue
+    modernStyle ? 1 : 0
   }
 
   static var cellCornerRadius: Double {

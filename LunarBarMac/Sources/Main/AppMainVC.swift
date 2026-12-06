@@ -130,11 +130,11 @@ private extension AppMainVC {
     let cellInset = AppDesign.cellRectInset * 2
     let contentMargin = AppDesign.contentMargin * 2
     let contentScale = AppPreferences.General.contentScale.rawValue
+    let baseWidth = 240 + cellInset * Double(Calendar.solar.numberOfDaysInWeek) + contentMargin
+    let baseHeight = 320 + cellInset * Double(Calendar.solar.numberOfRowsInMonth) + contentMargin
 
-    return CGSize(
-      width: 240 * contentScale + cellInset * Double(Calendar.solar.numberOfDaysInWeek) + contentMargin,
-      height: 320 * contentScale + cellInset * Double(Calendar.solar.numberOfRowsInMonth) + contentMargin
-    )
+    // Scale the whole layout box so ScalableView's 1/scale container keeps a stable usable area.
+    return CGSize(width: baseWidth * contentScale, height: baseHeight * contentScale)
   }
 
   func setUp() {

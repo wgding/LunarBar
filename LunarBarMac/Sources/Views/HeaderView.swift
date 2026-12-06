@@ -28,6 +28,9 @@ final class HeaderView: NSView {
     let label = TextLabel()
     label.textColor = Colors.primaryLabel
     label.font = .monospacedDigitSystemFont(ofSize: Constants.dateFontSize, weight: .medium)
+    label.maximumNumberOfLines = 1
+    label.cell?.usesSingleLineMode = true
+    label.lineBreakMode = .byTruncatingTail
 
     return label
   }()
@@ -37,6 +40,9 @@ final class HeaderView: NSView {
     label.textColor = Colors.primaryLabel
     label.alphaValue = AlphaLevels.secondary
     label.font = .monospacedDigitSystemFont(ofSize: Constants.weekFontSize, weight: .medium)
+    label.maximumNumberOfLines = 1
+    label.cell?.usesSingleLineMode = true
+    label.lineBreakMode = .byClipping
     label.setAccessibilityElement(true)
 
     return label
@@ -99,6 +105,7 @@ final class HeaderView: NSView {
 
   init() {
     super.init(frame: .zero)
+    clipsToBounds = true
 
     dateLabel.translatesAutoresizingMaskIntoConstraints = false
     addSubview(dateLabel)
@@ -106,11 +113,13 @@ final class HeaderView: NSView {
       dateLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: Constants.datePadding),
       dateLabel.centerYAnchor.constraint(equalTo: centerYAnchor),
     ])
-    dateLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+    dateLabel.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
+    dateLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
 
     weekLabel.translatesAutoresizingMaskIntoConstraints = false
     addSubview(weekLabel)
-    weekLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+    weekLabel.setContentCompressionResistancePriority(.required, for: .horizontal)
+    weekLabel.setContentHuggingPriority(.required, for: .horizontal)
 
     nextButton.translatesAutoresizingMaskIntoConstraints = false
     addSubview(nextButton)
